@@ -1,0 +1,90 @@
+/* ---------- Thèmes (le choix est mémorisé dans un cookie) ---------- */
+body.theme-jungle { --fond-haut: #14532d; --fond-bas: #0b2e1a; --carte: #d6f0cc; --accent: #f4b223; }
+body.theme-nuit   { --fond-haut: #1d2b53; --fond-bas: #7e2553; --carte: #dfe6f7; --accent: #ff77a8; }
+body.theme-mangue { --fond-haut: #b45309; --fond-bas: #78350f; --carte: #fff1c9; --accent: #2e9e5b; }
+
+:root { --encre: #1b2a1b; --energie: #f4b223; --moral: #e8618c; --projet: #2e9e5b; --danger: #c62828; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Courier New", monospace;
+  color: var(--encre);
+  background: linear-gradient(180deg, var(--fond-haut), var(--fond-bas));
+  background-attachment: fixed;
+}
+
+/* ---------- Menu ---------- */
+.menu {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  padding: 14px 24px; background: rgba(0, 0, 0, 0.35);
+}
+.menu a, .menu .lien { color: white; text-decoration: none; font-weight: bold; font-family: inherit; font-size: 16px; }
+.menu a:hover, .menu .lien:hover { color: var(--accent); }
+.menu .logo { font-size: 20px; margin-right: auto; }
+.en-ligne { display: inline; margin: 0; }
+.lien { background: none; border: none; padding: 0; cursor: pointer; box-shadow: none; }
+
+.contenu { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.pied { text-align: center; color: white; opacity: 0.7; padding: 24px; font-size: 14px; }
+
+/* ---------- Cartes ---------- */
+.carte, .console {
+  background: var(--carte); border: 6px solid var(--encre); border-radius: 24px;
+  padding: 24px; margin-bottom: 24px; box-shadow: 0 10px 0 var(--encre);
+}
+.console { text-align: center; }
+h1 { margin: 0 0 12px; font-size: 30px; text-shadow: 3px 3px 0 var(--accent); }
+h2 { margin-top: 0; }
+
+/* ---------- Messages ---------- */
+.flash { padding: 10px 14px; border-radius: 10px; border: 3px solid var(--encre); background: white; font-weight: bold; }
+.flash-ok { background: #c9f0d3; }
+.flash-erreur { background: #ffd0d0; }
+
+/* ---------- Jeu ---------- */
+.visage { font-size: 90px; margin: 8px 0; animation: flotter 2.5s ease-in-out infinite; }
+@keyframes flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.bulle { min-height: 48px; padding: 10px 14px; margin: 8px 0 18px; font-weight: bold; background: white; border: 3px solid var(--encre); border-radius: 12px; }
+.jauge { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.jauge span { width: 80px; text-align: left; font-weight: bold; }
+.barre { flex: 1; height: 26px; background: white; border: 3px solid var(--encre); border-radius: 14px; overflow: hidden; }
+.remplissage { height: 100%; transition: width 0.5s ease-out; }
+.energie { background: var(--energie); } .moral { background: var(--moral); } .projet { background: var(--projet); }
+.boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.boutons form { margin: 0; }
+.boutons button { width: 100%; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.badge { background: white; border: 3px solid var(--encre); border-radius: 20px; padding: 4px 12px; font-size: 14px; }
+
+/* ---------- Formulaires et boutons ---------- */
+label { display: block; margin-top: 14px; font-weight: bold; }
+input[type=text], input[type=email], input[type=password], input[type=number], select, textarea {
+  width: 100%; padding: 10px; margin-top: 6px; font-size: 16px; font-family: inherit;
+  border: 3px solid var(--encre); border-radius: 8px;
+}
+button, .bouton {
+  display: inline-block; padding: 12px 16px; border: 3px solid var(--encre); border-radius: 12px;
+  background: white; color: var(--encre); font-family: inherit; font-size: 16px; font-weight: bold;
+  cursor: pointer; text-decoration: none; box-shadow: 0 5px 0 var(--encre);
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
+}
+button:hover, .bouton:hover { background: var(--accent); transform: translateY(-2px); }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--encre); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.danger { background: #ffd0d0; }
+.formulaire button[type=submit] { margin-top: 18px; }
+
+/* ---------- Tableaux ---------- */
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { border: 2px solid var(--encre); padding: 8px; text-align: left; vertical-align: middle; }
+th { background: var(--accent); }
+td form { display: inline; margin: 0; }
+td button { padding: 4px 10px; font-size: 14px; box-shadow: none; }
+.defilement { overflow-x: auto; }
+
+@media (max-width: 520px) { .boutons { grid-template-columns: 1fr; } .visage { font-size: 70px; } }
+@media (prefers-reduced-motion: reduce) { .visage { animation: none; } .remplissage, button { transition: none; } }
+.console > form { margin-top: 22px; }
