@@ -28,12 +28,50 @@ function visage($user) {
     return '🙂';
 }
 
+// Liste des imprévus qui peuvent arriver au hasard après une action
+function evenements() {
+    return [
+        ['texte' => "⚡ Coupure de courant dans ton quartier : -10 énergie.", 'energie' => -10, 'moral' => 0, 'projet' => 0],
+        ['texte' => "🤝 Un camarade te partage ses notes : +10 projet.", 'energie' => 0, 'moral' => 0, 'projet' => 10],
+        ['texte' => "🌧️ Il pleut à verse en Guyane : -10 moral.", 'energie' => 0, 'moral' => -10, 'projet' => 0],
+        ['texte' => "🥭 Un voisin t'offre une mangue : +10 moral.", 'energie' => 0, 'moral' => 10, 'projet' => 0],
+        ['texte' => "🐛 Un bug mystérieux efface une partie de ton code : -10 projet.", 'energie' => 0, 'moral' => 0, 'projet' => -10],
+    ];
+}
+
 // Applique une action : met à jour les jauges, compte victoire/défaite, renvoie le message
 function jouer_action($user, $action) {
-    $energie = limiter($user['energie'] + $action['energie']);
-    $moral = limiter($user['moral'] + $action['moral']);
-    $projet = limiter($user['projet'] + $action['projet']);
+    $effet_energie = (int) $action['energie'];
+    $effet_moral = (int) $action['moral'];
+    $effet_projet = (int) $action['projet'];
     $message = $action['message'];
+
+    // CONDITION 1 : fatigue et motivation (uniquement pour les actions qui font avancer le projet)
+    if ($effet_projet > 0) {
+        if ((int) $user['energie'] < 20) {
+            $effet_energie = $effet_energie * 2;   // trop fatigué : ça coûte le double
+            $message .= ' 😮‍💨 Tu es épuisé : ça te coûte le double d\'énergie.';
+        }
+        if ((int) $user['moral'] > 80) {
+            $effet_projet = $effet_projet + 5;     // très motivé : bonus
+            $message .= ' 🔥 Tu es motivé : +5 projet.';
+        }
+    }
+
+    // CONDITION 2 : événement aléatoire (1 chance sur 4)
+    $evenement = null;
+    if (random_int(1, 4) === 1) {
+        $liste = evenements();
+        $evenement = $liste[array_rand($liste)];
+        $effet_energie += $evenement['energie'];
+        $effet_moral += $evenement['moral'];
+        $effet_projet += $evenement['projet'];
+        $message .= ' ' . $evenement['texte'];
+    }
+
+    $energie = limiter($user['energie'] + $effet_energie);
+    $moral = limiter($user['moral'] + $effet_moral);
+    $projet = limiter($user['projet'] + $effet_projet);
     $victoire = 0;
     $defaite = 0;
     $epuise = 0;

@@ -1,8 +1,8 @@
 <?php
-// ============================================================
+
 // install.php : crée la base de données, les tables et les données de départ.
 // À lancer une fois dans le navigateur. On peut le relancer sans danger.
-// ============================================================
+
 require __DIR__ . '/includes/init.php';
 
 $etapes = [];
